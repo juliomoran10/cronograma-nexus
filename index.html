@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus FP · Cronograma y Avance de Módulos</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+    :root {
+      --fp-navy: #0A2739;
+      --fp-blue: #134662;
+      --fp-accent: #1C5A7D;
+      --fp-gold: #FFCC00;
+      --fp-gold-dark: #D4A017;
+      --fp-bg: #071A27;
+      --fp-surface: #0E3550;
+      --fp-card: #123F5E;
+      --fp-line: rgba(255, 255, 255, 0.12);
+      --fp-text: #F1F5F9;
+      --fp-muted: #94A3B8;
+      --fp-ok: #10B981;
+      --fp-warn: #F59E0B;
+      --fp-info: #38BDF8;
+      --fp-purple: #A855F7;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--fp-bg);
+      color: var(--fp-text);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    .badge-done { background: rgba(16, 185, 129, 0.15); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-wip { background: rgba(245, 158, 11, 0.15); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-plan { background: rgba(56, 189, 248, 0.15); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge-gold { background: rgba(255, 204, 0, 0.15); color: #FFCC00; border: 1px solid rgba(255, 204, 0, 0.4); }
+    
+    @media print {
+      body { background: white !important; color: #111 !important; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-100 p-4 md:p-8">
+
+  <!-- Contenedor Principal -->
+  <div class="max-w-7xl mx-auto space-y-8">
+
+    <!-- Barra de Navegación / Cabecera -->
+    <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--fp-line)] pb-6">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-[var(--fp-gold)] flex items-center justify-center text-[var(--fp-navy)] font-black text-2xl shadow-lg shadow-amber-500/20">
+          N
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold tracking-widest uppercase text-[var(--fp-gold)]">FullPetro C.A. · Departamento de TI</span>
+            <span class="text-xs px-2 py-0.5 rounded-full badge-gold font-bold">2 Desarrolladores</span>
+          </div>
+          <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">Nexus · Balance de Avance y Cronograma</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 no-print">
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold flex items-center gap-2 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          Exportar PDF / Imprimir
+        </button>
+      </div>
+    </header>
+
+    <!-- Resumen de Métricas (4 Columnas) -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="p-4 rounded-2xl bg-[var(--fp-surface)] border border-[var(--fp-line)] flex flex-col justify-between">
+        <span class="text-xs uppercase tracking-wider text-[var(--fp-muted)] font-semibold">Esfuerzo de Desarrollo</span>
+        <div class="mt-2">
+          <div class="text-3xl font-black text-white">3 <span class="text-base text-[var(--fp-gold)] font-bold">Meses</span></div>
+          <p class="text-xs text-[var(--fp-muted)] mt-1">Septiembre – Noviembre 2026</p>
+        </div>
+      </div>
+      <div class="p-4 rounded-2xl bg-[var(--fp-surface)] border border-[var(--fp-line)] flex flex-col justify-between">
+        <span class="text-xs uppercase tracking-wider text-[var(--fp-muted)] font-semibold">Plantilla TI</span>
+        <div class="mt-2">
+          <div class="text-3xl font-black text-[var(--fp-gold)]">2 <span class="text-base text-white/60 font-semibold">Personas</span></div>
+          <p class="text-xs text-[var(--fp-muted)] mt-1">Desarrollo interno FullPetro</p>
+        </div>
+      </div>
+      <div class="p-4 rounded-2xl bg-[var(--fp-surface)] border border-[var(--fp-line)] flex flex-col justify-between">
+        <span class="text-xs uppercase tracking-wider text-[var(--fp-muted)] font-semibold">Módulos Desarrollados</span>
+        <div class="mt-2">
+          <div class="text-3xl font-black text-emerald-400">8 <span class="text-base text-white/60 font-semibold">de 14</span></div>
+          <p class="text-xs text-emerald-400/80 mt-1">6 operando + 2 en cierre</p>
+        </div>
+      </div>
+      <div class="p-4 rounded-2xl bg-[var(--fp-surface)] border border-[var(--fp-line)] flex flex-col justify-between">
+        <span class="text-xs uppercase tracking-wider text-[var(--fp-muted)] font-semibold">Flota Gestionada</span>
+        <div class="mt-2">
+          <div class="text-3xl font-black text-white">89 <span class="text-base text-white/60 font-semibold">Unid.</span></div>
+          <p class="text-xs text-[var(--fp-muted)] mt-1">35 Livianas, 46 Pesadas, 7 Est.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pestañas de Vista -->
+    <div class="flex border-b border-[var(--fp-line)] gap-2 no-print">
+      <button id="tab-btn-cronograma" onclick="switchTab('cronograma')" class="px-5 py-3 font-bold text-sm border-b-2 border-[var(--fp-gold)] text-[var(--fp-gold)] flex items-center gap-2 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+        Línea de Tiempo & Gantt
+      </button>
+      <button id="tab-btn-modulos" onclick="switchTab('modulos')" class="px-5 py-3 font-bold text-sm border-b-2 border-transparent text-[var(--fp-muted)] hover:text-white flex items-center gap-2 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+        Fichas Detalladas de Módulos (14)
+      </button>
+    </div>
+
+    <!-- SECCIÓN 1: CRONOGRAMA & GANTT -->
+    <div id="view-cronograma" class="space-y-8">
+      
+      <!-- Bloque Explicativo del Esfuerzo de TI -->
+      <div class="p-6 rounded-2xl bg-gradient-to-r from-[var(--fp-surface)] to-[var(--fp-card)] border border-[var(--fp-line)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-gold text-xs font-bold">
+            <span>⚡ Hito Operativo</span>
+            <span>·</span>
+            <span>Velocidad de Entrega</span>
+          </div>
+          <h2 class="text-xl md:text-2xl font-bold text-white">3 Meses de Desarrollo Ágil · Equipo Núcleo de 2 Personas</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            En sólo 90 días, el departamento de TI conceptualizó, diseñó, programó y puso en marcha la columna vertebral operativa de FullPetro de forma 100% interna, cubriendo desde telemetría de flota y equipos de izaje hasta valorización de tarifas y control de mantenimiento.
+          </p>
+        </div>
+        <div class="bg-black/30 p-4 rounded-xl border border-white/10 text-center min-w-[200px]">
+          <div class="text-xs uppercase text-[var(--fp-muted)] font-semibold">Tasa de Entrega</div>
+          <div class="text-3xl font-extrabold text-[var(--fp-gold)] mt-1">~10 Días</div>
+          <div class="text-xs text-slate-300 mt-1">por hito mayor funcional</div>
+        </div>
+      </div>
+
+      <!-- Diagrama Gantt Visual Ejecutivo -->
+      <div class="p-6 rounded-2xl bg-[var(--fp-surface)] border border-[var(--fp-line)] space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-[var(--fp-gold)]"></span>
+              Línea de Tiempo Operativa: Lo Ejecutado vs. Lo Planificado
+            </h3>
+            <p class="text-xs text-[var(--fp-muted)] mt-1">Cronograma condicionado a mantener la plantilla actual de 2 desarrolladores en TI.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Operativo</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500"></span> Cierre / Feedback</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-500"></span> Próxima Fase</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-500"></span> Cierre de Ciclo</span>
+          </div>
+        </div>
+
+        <!-- Tabla Gantt Interactiva -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse min-w-[700px]">
+            <thead>
+              <tr class="border-b border-white/10 text-[var(--fp-muted)] uppercase tracking-wider font-semibold">
+                <th class="py-3 px-3 w-1/4">Fase / Módulo</th>
+                <th class="py-3 px-3 w-1/6">Período</th>
+                <th class="py-3 px-3 w-1/6">Estado Actual</th>
+                <th class="py-3 px-3">Alcance y Entregables Clave</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5">
+              
+              <!-- FASE 1: 3 MESES COMPLETADOS -->
+              <tr class="bg-emerald-950/20 hover:bg-emerald-950/30 transition">
+                <td class="py-3 px-3 font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  1. GPS y Combustible
+                </td>
+                <td class="py-3 px-3 font-mono text-slate-300">Sep 2026</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded badge-done font-bold text-[11px]">100% OPERATIVO</span></td>
+                <td class="py-3 px-3 text-slate-300">Monitoreo satelital 80+ unid., 3 cortes de turno/día, alertas Telegram, control de tanques y litros a $0.5/L.</td>
+              </tr>
+
+              <tr class="bg-emerald-950/20 hover:bg-emerald-950/30 transition">
+                <td class="py-3 px-3 font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  2. Flota de Vehículos
+                </td>
+                <td class="py-3 px-3 font-mono text-slate-300">Sep - Oct 2026</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded badge-done font-bold text-[11px]">100% OPERATIVO</span></td>
+                <td class="py-3 px-3 text-slate-300">Ficha 360° (89 unidades), semáforo de documentos (30 días aviso), asignación de conductores con foto y código QR.</td>
+              </tr>
+
+              <tr class="bg-emerald-950/20 hover:bg-emerald-950/30 transition">
+                <td class="py-3 px-3 font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  3. Izamiento y Operaciones
+                </td>
+                <td class="py-3 px-3 font-mono text-slate-300">Oct 2026</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded badge-done font-bold text-[11px]">100% OPERATIVO</span></td>
+                <td class="py-3 px-3 text-slate-300">Equipos de doble motor (odómetro + horómetro grúa), trazabilidad de maniobras y control de maquinaria pesada.</td>
+              </tr>
+
+              <tr class="bg-emerald-950/20 hover:bg-emerald-950/30 transition">
+                <td class="py-3 px-3 font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  4. Reportes de Horas y Precios
+                </td>
+                <td class="py-3 px-3 font-mono text-slate-300">Oct 2026</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded badge-done font-bold text-[11px]">100% OPERATIVO</span></td>
+                <td class="py-3 px-3 text-slate-300">Tarifas por hora, Stand-by (40%), Stand-by administrativo (20%), cumplimiento diario de Horas PTO por quincena.</td>
+              </tr>
+
+              <tr class="bg-emerald-950/20 hover:bg-emerald-950/30 transition">
+                <td class="py-3 px-3 font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  5. Apartado de la IA
+                </td>
+                <td class="py-3 px-3 font-mono text-slate-300">Nov 2026</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded badge-done font-bold text-[11px]">100% OPERATIVO</span></td>
+                <td class="py-3 px-3 text-slate-300">Consultas de datos en lenguaje natural sobre flota, mantenimiento, combustible, horas y criticidad con control de acceso por perfil.</td>
+              </tr>
+
+              <tr class="bg-amber-950/20 hover:bg-amber-950/30 transition">
+                <td class="py-3 px-3 font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                  6. Mantenimiento
+                </td>
+                <td class="py-3 px-3 font-mono text-slate-300">En curso → 15/12/26</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded badge-wip font-bold text-[11px]">EN MODIFICACIONES</span></td>
+                <td class="py-3 px-3 text-slate-300">Órdenes de Trabajo (OT preventivas/correctivas), criticidad de fallas, catálogo de repuestos y servicios en calibración final.</td>
+              </tr>
+
+              <tr class="bg-emerald-950/20 hover:bg-emerald-950/30 transition">
+                <td class="py-3 px-3 font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  7. Checklist de Formatos
+                </td>
+                <td class="py-3 px-3 font-mono text-slate-300">Nov 2026</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded badge-done font-bold text-[11px]">100% OPERATIVO</span></td>
+                <td class="py-3 px-3 text-slate-300">9 formatos digitalizados para tablet con firma en pantalla, validación de estado pre-uso y auditoría sin papel.</td>
+              </tr>
+
+              <tr class="bg-amber-950/20 hover:bg-amber-950/30 transition">
+                <td class="py-3 px-3 font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                  8. Estaciones de Flujo
+                </td>
+                <td class="py-3 px-3 font-mono text-slate-300">En curso → 15/12/26</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded badge-wip font-bold text-[11px]">ESPERANDO FEEDBACK</span></td>
+                <td class="py-3 px-3 text-slate-300">Estructura desarrollada; esperando feedback sobre los procesos de las mismas por personal de campo para cierre definitivo.</td>
+              </tr>
+
+              <!-- FASE 2: PLANIFICACIÓN FUTURA (DICIEMBRE 2026 - 2027) -->
+              <tr class="bg-sky-950/20 hover:bg-sky-950/30 transition">
+                <td class="py-3 px-3 font-bold text-sky-200 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                  9. Recursos Humanos (RRHH)
+                </td>
+                <td class="py-3 px-3 font-mono text-sky-300 font-bold">15/12/26 – 30/12/26</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded badge-plan font-bold text-[11px]">ROADMAP INMEDIATO</span></td>
+                <td class="py-3 px-3 text-slate-300">Expedientes de personal, asistencia, roles de guardia, control de certificaciones médicas y vínculo con Nexus.</td>
+              </tr>
+
+              <tr class="bg-sky-950/20 hover:bg-sky-950/30 transition">
+                <td class="py-3 px-3 font-bold text-sky-200 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                  10. Almacén, Compras y Requisiciones
+                </td>
+                <td class="py-3 px-3 font-mono text-sky-300 font-bold">03/01/27 – 30/01/27</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded badge-plan font-bold text-[11px]">ROADMAP Q1 2027</span></td>
+                <td class="py-3 px-3 text-slate-300">Control de inventario, stock crítico, flujo de requisición → orden de compra → recepción, y enlace con repuestos OT.</td>
+              </tr>
+
+              <tr class="bg-amber-950/10 hover:bg-amber-950/20 transition">
+                <td class="py-3 px-3 font-semibold text-amber-200 pl-6 flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  ↳ Marcha Blanca y Adiestramiento del Personal
+                </td>
+                <td class="py-3 px-3 font-mono text-amber-300">30/01/27 – 14/02/27</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded badge-wip font-bold text-[11px]">15 DÍAS ADIESTRAMIENTO</span></td>
+                <td class="py-3 px-3 text-slate-300">Período crucial de incorporación de datos reales, carga de stock y debida incorporación y adiestramiento del personal.</td>
+              </tr>
+
+              <tr class="bg-sky-950/20 hover:bg-sky-950/30 transition">
+                <td class="py-3 px-3 font-bold text-sky-200 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                  11. Módulo de TI (Soporte Interno)
+                </td>
+                <td class="py-3 px-3 font-mono text-sky-300 font-bold">15/02/27 – 01/03/27</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded badge-plan font-bold text-[11px]">ROADMAP Q1 2027</span></td>
+                <td class="py-3 px-3 text-slate-300">Mesa de ayuda (tickets de tareas realizadas), control de procesos internos de TI y soporte técnico.</td>
+              </tr>
+
+              <tr class="bg-sky-950/20 hover:bg-sky-950/30 transition">
+                <td class="py-3 px-3 font-bold text-sky-200 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                  12. Administración (CxP, CxC y Contabilidad)
+                </td>
+                <td class="py-3 px-3 font-mono text-sky-300 font-bold">01/03/27 en adelante</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded badge-plan font-bold text-[11px]">ROADMAP Q1-Q2 2027</span></td>
+                <td class="py-3 px-3 text-slate-300">Cuentas por pagar, cuentas por cobrar y contabilidad integrada con el resto de la operación de Nexus.</td>
+              </tr>
+
+              <tr class="bg-purple-950/20 hover:bg-purple-950/30 transition">
+                <td class="py-3 px-3 font-bold text-purple-200 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                  13. Gestión de la Calidad
+                </td>
+                <td class="py-3 px-3 font-mono text-purple-300 font-bold">Fase Final / Cierre</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold text-[11px]">ÚLTIMA FASE</span></td>
+                <td class="py-3 px-3 text-slate-300">Auditorías de calidad, seguimiento de no conformidades, trazabilidad integral de procesos y normas de calidad.</td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Condiciones y Premisas Clave -->
+        <div class="p-4 rounded-xl bg-black/40 border border-amber-500/20 text-xs text-amber-200/90 space-y-1">
+          <div class="font-bold text-amber-400 flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            Premisas de Cumplimiento del Cronograma
+          </div>
+          <p>• <strong>Plantilla fija de TI:</strong> Los tiempos se basan en la continuidad sin variaciones de las 2 personas actuales.</p>
+          <p>• <strong>Feedback de Usuarios Clave:</strong> La culminación del 15/12 para Estaciones de Flujo depende de recibir el feedback sobre los procesos de los mismos.</p>
+          <p>• <strong>Adiestramiento Almacén:</strong> Los 15 días posteriores al 30/01 son para la debida incorporación y adiestramiento del personal.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 2: FICHAS DETALLADAS DE MÓDULOS -->
+    <div id="view-modulos" class="hidden space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-white">Ecosistema Nexus · Detalle de Módulos (14)</h2>
+          <p class="text-xs text-[var(--fp-muted)]">Visión integral del alcance de cada componente tecnológico.</p>
+        </div>
+        <div class="flex gap-2">
+          <span class="text-xs px-2.5 py-1 rounded badge-done font-bold">8 Desarrollados / En Cierre</span>
+          <span class="text-xs px-2.5 py-1 rounded badge-plan font-bold">6 Planificados</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <!-- Tarjeta 1 -->
+        <div class="p-5 rounded-2xl bg-[var(--fp-surface)] border border-[var(--fp-line)] space-y-3">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-sm">01</div>
+              <div>
+                <h3 class="font-bold text-white">GPS y Combustible</h3>
+                <span class="text-[11px] text-[var(--fp-muted)] font-mono">/tracker · /fuel</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded badge-done text-[10px] font-bold">OPERATIVO</span>
+          </div>
+          <p class="text-xs text-slate-300">
+            Control de 80+ unidades en tiempo real con 3 cortes diarios de turno (9am, 2pm, 9pm), alertas automáticas a Telegram por fuera de horario y geocercas. Control estricto de consumo de combustible, transferencias y tanques a costo fijado.
+          </p>
+        </div>
+
+        <!-- Tarjeta 2 -->
+        <div class="p-5 rounded-2xl bg-[var(--fp-surface)] border border-[var(--fp-line)] space-y-3">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-sm">02</div>
+              <div>
+                <h3 class="font-bold text-white">Flota de Vehículos</h3>
+                <span class="text-[11px] text-[var(--fp-muted)] font-mono">/fleet</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded badge-done text-[10px] font-bold">OPERATIVO</span>
+          </div>
+          <p class="text-xs text-slate-300">
+            Ficha técnica de 89 unidades divididas en Livianas, Pesadas y Estáticos. ADN vehicular, matriz documental con alerta a 30 días de vencimiento (INTT, RCV, seguros), conductores asignados y códigos QR para auditorías rápidas.
+          </p>
+        </div>
+
+        <!-- Tarjeta 3 -->
+        <div class="p-5 rounded-2xl bg-[var(--fp-surface)] border border-[var(--fp-line)] space-y-3">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-sm">03</div>
+              <div>
+                <h3 class="font-bold text-white">Izamiento y Operaciones</h3>
+                <span class="text-[11px] text-[var(--fp-muted)] font-mono">/fleet?flota=pesada · /tracker/map</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded badge-done text-[10px] font-bold">OPERATIVO</span>
+          </div>
+          <p class="text-xs text-slate-300">
+            Gestión de maquinaria pesada y equipos de izaje. Doble medición para grúas (km camión + horas de equipo de izaje independientes) y monitoreo de maniobras operativas en campo.
+          </p>
+        </div>
+
+        <!-- Tarjeta 4 -->
+        <div class="p-5 rounded-2xl bg-[var(--fp-surface)] border border-[var(--fp-line)] space-y-3">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-sm">04</div>
+              <div>
+                <h3 class="font-bold text-white">Reporte de Horas y Precios</h3>
+                <span class="text-[11px] text-[var(--fp-muted)] font-mono">/hours · /hours/reports</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded badge-done text-[10px] font-bold">OPERATIVO</span>
+          </div>
+          <p class="text-xs text-slate-300">
+            Registro diario de trabajo diurno/nocturno por proyecto. Tarificación automática: cobro 100%, Stand-by 40% y Stand-by administrativo 20%. Control de cumplimiento en vivo contra la meta quincenal de Horas PTO.
+          </p>
+        </div>
+
+        <!-- Tarjeta 5 -->
+        <div class="p-5 rounded-2xl bg-[var(--fp-surface)] border border-[var(--fp-line)] space-y-3">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-sm">05</div>
+              <div>
+                <h3 class="font-bold text-white">Apartado de la IA</h3>
+                <span class="text-[11px] text-[var(--fp-muted)] font-mono">/assistant</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded badge-done text-[10px] font-bold">OPERATIVO</span>
+          </div>
+          <p class="text-xs text-slate-300">
+            Consultas conversacionales inteligentes sobre la base de datos de Nexus: estados de flota, horas acumuladas, costos de combustible y fallas con permisos seguros por perfil.
+          </p>
+        </div>
+
+        <!-- Tarjeta 6 -->
+        <div class="p-5 rounded-2xl bg-[var(--fp-surface)] border border-[var(--fp-line)] space-y-3">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center text-sm">06</div>
+              <div>
+                <h3 class="font-bold text-white">Mantenimiento</h3>
+                <span class="text-[11px] text-[var(--fp-muted)] font-mono">/maintenance</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded badge-wip text-[10px] font-bold">EN MODIFICACIONES</span>
+          </div>
+          <p class="text-xs text-slate-300">
+            Ciclo de Órdenes de Trabajo (OT preventivas y correctivas mayores/menores), matriz de criticidad de equipos, catálogo de servicios y repuestos. En proceso de modificaciones para entrega el 15/12/2026.
+          </p>
+        </div>
+
+        <!-- Tarjeta 7 -->
+        <div class="p-5 rounded-2xl bg-[var(--fp-surface)] border border-[var(--fp-line)] space-y-3">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-sm">07</div>
+              <div>
+                <h3 class="font-bold text-white">Checklist de Formatos</h3>
+                <span class="text-[11px] text-[var(--fp-muted)] font-mono">/checklist</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded badge-done text-[10px] font-bold">OPERATIVO</span>
+          </div>
+          <p class="text-xs text-slate-300">
+            Digitalización para tablets de 9 formatos oficiales de inspección (grúas, brazos, montacargas, flota liviana, transporte personal) con firmas digitales y registro inalterable sin papel.
+          </p>
+        </div>
+
+        <!-- Tarjeta 8 -->
+        <div class="p-5 rounded-2xl bg-[var(--fp-surface)] border border-[var(--fp-line)] space-y-3">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center text-sm">08</div>
+              <div>
+                <h3 class="font-bold text-white">Estaciones de Flujo</h3>
+                <span class="text-[11px] text-[var(--fp-muted)] font-mono">/estaciones</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded badge-wip text-[10px] font-bold">ESPERANDO FEEDBACK</span>
+          </div>
+          <p class="text-xs text-slate-300">
+            Módulo para registrar y controlar procesos de operación en estaciones de flujo. Desarrollado en su base técnica; a la espera de feedback sobre los procesos de los mismos para cierre el 15/12/2026.
+          </p>
+        </div>
+
+        <!-- Tarjeta 9 -->
+        <div class="p-5 rounded-2xl bg-[var(--fp-surface)] border border-sky-500/30 space-y-3">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center text-sm">09</div>
+              <div>
+                <h3 class="font-bold text-white">Recursos Humanos (RRHH)</h3>
+                <span class="text-[11px] text-sky-300 font-mono">15/12/26 – 30/12/26</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded badge-plan text-[10px] font-bold">PRÓXIMO</span>
+          </div>
+          <p class="text-xs text-slate-300">
+            Expedientes digitales del personal, control de asistencia, seguimiento de guardias y relevos, fechas de ingreso, roles operativos y articulación directa con los módulos de Flota y Conductores.
+          </p>
+        </div>
+
+        <!-- Tarjeta 10 -->
+        <div class="p-5 rounded-2xl bg-[var(--fp-surface)] border border-sky-500/30 space-y-3">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center text-sm">10</div>
+              <div>
+                <h3 class="font-bold text-white">Almacén, Compras y Requisiciones</h3>
+                <span class="text-[11px] text-sky-300 font-mono">03/01/27 – 30/01/27 (+15d)</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded badge-plan text-[10px] font-bold">PRÓXIMO</span>
+          </div>
+          <p class="text-xs text-slate-300">
+            Control de inventarios, stock mínimo, catálogo de repuestos de mantenimiento, ciclo de requisiciones internas, órdenes de compra y aprobaciones. Incluye 15 días posteriores de incorporación y adiestramiento del personal.
+          </p>
+        </div>
+
+        <!-- Tarjeta 11 -->
+        <div class="p-5 rounded-2xl bg-[var(--fp-surface)] border border-sky-500/30 space-y-3">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center text-sm">11</div>
+              <div>
+                <h3 class="font-bold text-white">Módulo de TI (Procesos y Tickets)</h3>
+                <span class="text-[11px] text-sky-300 font-mono">15/02/27 – 01/03/27</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded badge-plan text-[10px] font-bold">PRÓXIMO</span>
+          </div>
+          <p class="text-xs text-slate-300">
+            Gestión de procesos internos de TI, tickets de tareas realizadas, soporte técnico y control auditable del trabajo tecnológico de la empresa.
+          </p>
+        </div>
+
+        <!-- Tarjeta 12 -->
+        <div class="p-5 rounded-2xl bg-[var(--fp-surface)] border border-sky-500/30 space-y-3">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center text-sm">12</div>
+              <div>
+                <h3 class="font-bold text-white">Administración y Finanzas</h3>
+                <span class="text-[11px] text-sky-300 font-mono">01/03/27 en adelante</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded badge-plan text-[10px] font-bold">PRÓXIMO</span>
+          </div>
+          <p class="text-xs text-slate-300">
+            Cuentas por pagar a proveedores, cuentas por cobrar y contabilidad integrada con el resto de la operación de Nexus.
+          </p>
+        </div>
+
+        <!-- Tarjeta 13 -->
+        <div class="p-5 rounded-2xl bg-[var(--fp-surface)] border border-purple-500/30 space-y-3 md:col-span-2">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-purple-500/20 text-purple-400 font-bold flex items-center justify-center text-sm">13</div>
+              <div>
+                <h3 class="font-bold text-white">Gestión de la Calidad</h3>
+                <span class="text-[11px] text-purple-300 font-mono">Última Fase de Cierre</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 text-[10px] font-bold">ÚLTIMA FASE</span>
+          </div>
+          <p class="text-xs text-slate-300">
+            Módulo final del ecosistema Nexus: auditorías operativas, registro de no conformidades, seguimiento de acciones preventivas y correctivas, e indicadores de calidad.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="text-center text-xs text-[var(--fp-muted)] border-t border-white/10 pt-6 pb-12">
+      Nexus FP · Plataforma Corporativa FullPetro C.A. · Departamento de TI
+    </footer>
+
+  </div>
+
+  <script>
+    function switchTab(tabId) {
+      const tabs = ['cronograma', 'modulos'];
+      tabs.forEach(t => {
+        const view = document.getElementById('view-' + t);
+        const btn = document.getElementById('tab-btn-' + t);
+        if (t === tabId) {
+          view.classList.remove('hidden');
+          btn.classList.add('border-[var(--fp-gold)]', 'text-[var(--fp-gold)]');
+          btn.classList.remove('border-transparent', 'text-[var(--fp-muted)]');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.remove('border-[var(--fp-gold)]', 'text-[var(--fp-gold)]');
+          btn.classList.add('border-transparent', 'text-[var(--fp-muted)]');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
